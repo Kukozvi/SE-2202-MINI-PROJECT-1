@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Course Explorer</h1>
+
+  <section class="panel">
+    <h2>Load Courses (JSON)</h2>
+    <input type="file" id="fileInput" accept=".json,application/json">
+    <p id="message" role="alert"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Sort and Filter</h2>
+    <div class="controls">
+      <label for="filterDepartment">Department:
+        <select id="filterDepartment"><option value="">All</option></select>
+      </label>
+      <label for="filterLevel">Level:
+        <select id="filterLevel"><option value="">All</option></select>
+      </label>
+      <label for="filterCredits">Credits:
+        <select id="filterCredits"><option value="">All</option></select>
+      </label>
+      <label for="filterInstructor">Instructor:
+        <select id="filterInstructor"><option value="">All</option></select>
+      </label>
+      <label for="sortSelect">Sort By:
+        <select id="sortSelect">
+          <option value="none">None</option>
+          <option value="id-asc">ID (A–Z)</option>
+          <option value="id-desc">ID (Z–A)</option>
+          <option value="title-asc">Title (A–Z)</option>
+          <option value="title-desc">Title (Z–A)</option>
+          <option value="semester-asc">Semester (Earliest first)</option>
+          <option value="semester-desc">Semester (Latest first)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <main class="layout">
+    <div id="courseList" class="course-list"></div>
+    <article id="courseDetails" class="course-details">
+      <p>Select a course to see its details.</p>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
